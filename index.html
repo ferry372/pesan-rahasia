@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pesan Untuk Kamu</title>
+
+<style>
+
+body{
+    background-image: url("img/jepang.jpg");
+    background-size: cover;
+    font-family: 'Segoe UI', sans-serif;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    background:#1a1a1a;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(255,77,109,0.2);
+    width:350px;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    margin:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+    box-shadow:0 0 15px rgba(255,77,109,0.6);
+}
+
+#yes:hover{
+    background:#ff2e55;
+}
+
+#no{
+    background:#555;
+    color:white;
+    position:relative;
+}
+
+#pesan{
+    margin-top:20px;
+    font-size:20px;
+    min-height:50px;
+    animation: fadeText 1s;
+}
+
+@keyframes fadeText{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="lagu" loop>
+<source src="musik.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h2 id="judul">Hai kamu 😊</h2>
+
+<button id="tombol" onclick="bukaPesan()">pencet ini dulu ya 👉💌</button>
+
+<div id="pesan"></div>
+
+<div id="pertanyaan" style="display:none; margin-top:20px;">
+<h3>Mau jadi pacarku? ❤️</h3>
+
+<button id="yes" onclick="jawabIya()">Iya ❤️</button>
+<button id="no" onmouseover="lari()">Tidak 😅</button>
+
+</div>
+
+</div>
+
+<script>
+
+function bukaPesan(){
+
+    // 🔊 PLAY LAGU SAAT DIKLIK
+    document.getElementById("lagu").play();
+
+    document.getElementById("judul").style.display="none";
+    document.getElementById("tombol").style.display="none";
+
+    const teks = [
+        "Aku mungkin bukan programmer terbaik...",
+        "Tapi kalau soal sayang sama kamu...",
+        "Aku selalu running tanpa error ❤️",
+        "Boleh aku kasih pantun sedikit?",
+        "Pergi ke taman memetik melati 🌸",
+        "Tidak lupa membawa gitar 🎸",
+        "Kalau kamu tanya kenapa aku di sini...",
+        "Karena hatiku sudah parkir di kamu ❤️",
+        "Sekarang aku mau tanya sesuatu..."
+    ];
+
+    let i = 0;
+
+    function jalan(){
+        if(i < teks.length){
+            document.getElementById("pesan").innerHTML = teks[i];
+            i++;
+            setTimeout(jalan,2000);
+        }else{
+            document.getElementById("pesan").innerHTML = "";
+            document.getElementById("pertanyaan").style.display="block";
+        }
+    }
+
+    jalan();
+}
+
+function jawabIya(){
+    document.getElementById("pertanyaan").innerHTML=
+    "❤️ Yeay! Sekarang kamu resmi jadi orang spesialku ❤️<br><br>Janji ya kita jalanin bareng-bareng 😊";
+}
+
+function lari(){
+    let btn = document.getElementById("no");
+    let x = Math.random()*250 - 125;
+    let y = Math.random()*250 - 125;
+    btn.style.transform = "translate("+x+"px,"+y+"px)";
+}
+
+</script>
+
+</body>
+</html>
